@@ -1,0 +1,42 @@
+/* Só o que é mais limpo em CSS puro: transform do parallax, animações e anéis. */
+.px {
+  will-change: transform;
+  transform: translate3d(var(--mx, 0px), calc(var(--py, 0px) + var(--my, 0px)), 0);
+}
+
+.orbit {
+  position: absolute;
+  border: 1px dashed rgba(160, 170, 255, 0.22);
+  border-radius: 50%;
+  animation: spin linear infinite;
+}
+.orbit b {
+  position: absolute;
+  top: 50%;
+  border-radius: 50%;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.ringed::after {
+  content: "";
+  position: absolute;
+  left: -28%;
+  right: -28%;
+  top: 50%;
+  height: 20%;
+  margin-top: -10%;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 230, 200, 0.32);
+  transform: rotate(-18deg);
+}
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s, transform 0.8s; }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit { animation: none; }
+  .reveal { opacity: 1; transform: none; }
+  html { scroll-behavior: auto !important; }
+}
